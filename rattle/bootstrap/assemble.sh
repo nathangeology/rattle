@@ -115,8 +115,16 @@ echo "piece_count Layout" | evaluate Count ℕ Layout
 grep -qxE "[0-9]+" Count
 echo "code: $(cat Count) pieces" >&2
 seq 0 $(($(cat Count) - 1)) | each piece
+hex_decode() {
+  if command -v basenc >/dev/null 2>&1; then
+    basenc --base16 --decode
+  else
+    xxd -r -p
+  fi
+}
+
 for ((index = 0; index < $(cat Count); index++)); do
   { grep -oE '[0-9]+' "Piece$index" || [ $? = 1 ]; } | xargs -r printf '%016X\n'
-done | sed -E 's/(..)(..)(..)(..)(..)(..)(..)(..)/\8\7\6\5\4\3\2\1/' | basenc --base16 --decode > executable
+done | sed -E 's/(..)(..)(..)(..)(..)(..)(..)(..)/\8\7\6\5\4\3\2\1/' | hex_decode > executable
 chmod +x executable
 mv executable "$output"
