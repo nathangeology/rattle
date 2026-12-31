@@ -1,0 +1,35 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn lookup(config: &[u32], key: u32) -> Option<u32>
+{
+    let mut i = 0;
+    while i + 1 < config.len() {
+        if config[i] == key {
+            return Some(config[i + 1]);
+        }
+        i += 2;
+    }
+    None
+}
+
+#[total]
+pub fn replication_factor(config: &[u32]) -> u32 {
+    match lookup(config, 1) {
+        Some(v) => v,
+        None => 0,
+    }
+}
+
+#[total]
+pub fn replicate(data: &[u32], factor: u32) -> u32
+    requires { factor ≥ 1 }
+    ensures { result ≡ factor }
+{
+    factor
+}
+
+#[total]
+pub fn run(config: &[u32], data: &[u32]) -> u32 {
+    replicate(data, replication_factor(config))
+}

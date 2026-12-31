@@ -1,0 +1,50 @@
+#![targets("x86_64-linux")]
+
+pub struct Factor {
+    value: u32,
+}
+
+#[total]
+pub fn lookup(config: &[u32], key: u32) -> Option<u32>
+{
+    let mut i = 0;
+    while i + 1 < config.len() {
+        if config[i] == key {
+            return Some(config[i + 1]);
+        }
+        i += 2;
+    }
+    None
+}
+
+#[total]
+pub fn parse_factor(config: &[u32]) -> Option<Factor>
+    ensures { (f : Factor) → result ≡ Some f → f.value ≥ 1 }
+{
+    match lookup(config, 1) {
+        Some(v) => {
+            if v ≥ 1 {
+                Some(Factor { value: v })
+            } else {
+                None
+            }
+        }
+        None => None,
+    }
+}
+
+#[total]
+pub fn replicate(data: &[u32], factor: &Factor) -> u32
+    requires { factor.value ≥ 1 }
+    ensures { result ≡ factor.value }
+{
+    factor.value
+}
+
+#[total]
+pub fn run(config: &[u32], data: &[u32]) -> Option<u32> {
+    match parse_factor(config) {
+        Some(f) => Some(replicate(data, &f)),
+        None => None,
+    }
+}
