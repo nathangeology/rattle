@@ -1,0 +1,14 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn lookup(config: &[u32], key: u32) -> Option<u32>
+{
+    let mut i = 0;
+    while i + 1 < config.len() {
+        if config[i] == key {
+            return Some(config[i + 1]);
+        }
+        i += 2;
+    }
+    None
+}
