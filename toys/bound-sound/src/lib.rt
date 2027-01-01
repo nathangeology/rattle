@@ -1,0 +1,53 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn push(len: u32, capacity: u32) -> u32
+    requires { (len ≤ 65535) × (capacity ≤ 65535) }
+    requires { len < capacity }
+    ensures { result ≡ len + 1 }
+{
+    len + 1
+}
+
+#[total]
+pub fn append(len: u32, capacity: u32) -> u32
+    requires { (len ≤ 65535) × (capacity ≤ 65535) }
+    ensures { result ≤ capacity }
+{
+    if len < capacity {
+        push(len, capacity)
+    } else {
+        capacity
+    }
+}
+
+#[total]
+pub fn acquire(held: u32, capacity: u32) -> u32
+    requires { (held ≤ 65535) × (capacity ≤ 65535) }
+    requires { held < capacity }
+    ensures { result ≡ held + 1 }
+{
+    held + 1
+}
+
+#[total]
+pub fn release(held: u32) -> u32
+    requires { held ≤ 65535 }
+    requires { 1 ≤ held }
+    ensures { result ≡ held - 1 }
+{
+    held - 1
+}
+
+#[total]
+pub fn serve(held: u32, capacity: u32, ok: u32) -> u32
+    requires { (held ≤ 65535) × (capacity ≤ 65535) }
+    requires { held < capacity }
+    ensures { result ≡ held }
+{
+    if ok >= 1 {
+        release(acquire(held, capacity))
+    } else {
+        release(acquire(held, capacity))
+    }
+}
