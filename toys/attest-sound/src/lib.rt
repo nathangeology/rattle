@@ -1,0 +1,35 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn act(health: u32) -> u32
+    requires { health ≥ 1 }
+    ensures { result ≡ health }
+{
+    health
+}
+
+#[total]
+pub fn self_report(claim: u32) -> Option<u32>
+    ensures { (h : ℕ) → result ≡ Some h → h ≡ claim }
+{
+    Some(claim)
+}
+
+#[total]
+pub fn probe(observed: u32) -> Option<u32>
+    ensures { (h : ℕ) → result ≡ Some h → h ≥ 1 }
+{
+    if observed >= 1 {
+        Some(observed)
+    } else {
+        None
+    }
+}
+
+#[total]
+pub fn decide(claim: u32, observed: u32) -> Option<u32> {
+    match probe(observed) {
+        Some(h) => Some(act(h)),
+        None => None,
+    }
+}
