@@ -1,0 +1,21 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn decode(raw: u32) -> u32
+    requires { raw ≥ 1 }
+    ensures { result ≡ raw }
+{
+    raw
+}
+
+#[total]
+pub fn handle(raw: u32, available: u32) -> Option<u32>
+    requires { raw ≥ 1 }
+    ensures { (v : ℕ) → result ≡ Some v → v ≡ raw }
+{
+    if available >= 1 {
+        Some(decode(raw))
+    } else {
+        None
+    }
+}

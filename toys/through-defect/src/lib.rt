@@ -1,0 +1,25 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn subject_op(state: u32) -> u32
+    requires { state ≥ 1 }
+    ensures { result ≡ state }
+{
+    state
+}
+
+#[total]
+pub fn handler(state: u32) -> u32
+    ensures { result ≡ state }
+{
+    subject_op(state)
+}
+
+#[total]
+pub fn run(state: u32) -> u32 {
+    if state >= 1 {
+        subject_op(state)
+    } else {
+        handler(state)
+    }
+}

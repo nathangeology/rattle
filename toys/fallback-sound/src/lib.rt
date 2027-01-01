@@ -1,0 +1,25 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn primary(backend_up: u32) -> u32
+    requires { backend_up ≥ 1 }
+    ensures { result ≡ backend_up }
+{
+    backend_up
+}
+
+#[total]
+pub fn fallback(backend_up: u32) -> u32
+    ensures { result ≡ 1 }
+{
+    1
+}
+
+#[total]
+pub fn serve(backend_up: u32) -> u32 {
+    if backend_up >= 1 {
+        primary(backend_up)
+    } else {
+        fallback(backend_up)
+    }
+}
