@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Proofs {𝓁} ⦃this_target : ThisTarget⦄ where
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound
+from Rattle.fanout_loop.crate.needs use fanout_ok-returns-goal
+
+pub fanout_ok-returns : fanout_ok-returns-goal {𝓁}
+fanout_ok-returns known _ index item found =
+    known.loop-i.invariant.1 index item found
+      (omega only (at_bound known.args.pending.now index found,
+                   known.loop-i.invariant.0,
+                   known.len.ensures.value,
+                   known.loop-i-test.is))
