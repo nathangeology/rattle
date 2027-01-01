@@ -1,20 +1,19 @@
 #![targets("x86_64-linux")]
 
+ghost { from Rattle.absence_sound.types use Factor };
+
+#[derive(Drop)]
 pub struct Factor {
     value: u32,
 }
 
 #[total]
-pub fn lookup(config: &[u32], key: u32) -> Option<u32>
-{
-    let mut i = 0;
-    while i + 1 < config.len() {
-        if config[i] == key {
-            return Some(config[i + 1]);
-        }
-        i += 2;
+pub fn lookup(config: &[u32], key: u32) -> Option<u32> {
+    if config.len() >= 2 && config[0] == key {
+        Some(config[1])
+    } else {
+        None
     }
-    None
 }
 
 #[total]
@@ -23,7 +22,7 @@ pub fn parse_factor(config: &[u32]) -> Option<Factor>
 {
     match lookup(config, 1) {
         Some(v) => {
-            if v ≥ 1 {
+            if v >= 1 {
                 Some(Factor { value: v })
             } else {
                 None
@@ -35,8 +34,8 @@ pub fn parse_factor(config: &[u32]) -> Option<Factor>
 
 #[total]
 pub fn replicate(data: &[u32], factor: &Factor) -> u32
-    requires { factor.value ≥ 1 }
-    ensures { result ≡ factor.value }
+    requires { factor.now.value ≥ 1 }
+    ensures { result ≡ factor.now.value }
 {
     factor.value
 }
