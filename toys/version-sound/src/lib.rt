@@ -1,0 +1,18 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn handle_v1(version: u32, payload: u32) -> u32
+    requires { version ≡ 1 }
+    ensures { result ≡ payload }
+{
+    payload
+}
+
+#[total]
+pub fn consume(version: u32, payload: u32) -> Option<u32> {
+    if version == 1 {
+        Some(handle_v1(version, payload))
+    } else {
+        None
+    }
+}

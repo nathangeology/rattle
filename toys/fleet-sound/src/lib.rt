@@ -1,0 +1,25 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn schedule(fleet: &[u32]) -> u32
+    requires { specs.All fleet.now λ node. node ≥ 1 }
+    ensures { result ≡ 1 }
+{
+    1
+}
+
+#[total]
+pub fn all_healthy(fleet: &[u32]) -> bool
+    ensures { result ≡ true → specs.All fleet.now λ node. node ≥ 1 }
+{
+    fleet.len() == 2 && fleet[0] >= 1 && fleet[1] >= 1
+}
+
+#[total]
+pub fn run(fleet: &[u32]) -> Option<u32> {
+    if all_healthy(fleet) {
+        Some(schedule(fleet))
+    } else {
+        None
+    }
+}

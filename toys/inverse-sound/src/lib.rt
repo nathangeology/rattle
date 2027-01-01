@@ -1,0 +1,25 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn apply(state: u32) -> u32
+    requires { state ≤ 1000 }
+    ensures { result ≡ state + 1 }
+{
+    state + 1
+}
+
+#[total]
+pub fn revert(state: u32) -> u32
+    requires { state ≥ 1 }
+    ensures { result ≡ state - 1 }
+{
+    state - 1
+}
+
+#[total]
+pub fn round_trip(state: u32) -> u32
+    requires { state ≤ 1000 }
+    ensures { result ≡ state }
+{
+    revert(apply(state))
+}

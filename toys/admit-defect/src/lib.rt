@@ -1,0 +1,22 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn validate(size: u32) -> bool
+    ensures { result ≡ true → size ≤ 100 }
+{
+    size <= 100
+}
+
+#[total]
+pub fn handle(size: u32) -> u32
+    requires { size ≤ 100 }
+    ensures { result ≡ size }
+{
+    size
+}
+
+#[total]
+pub fn admit(size: u32) -> u32 {
+    validate(size);
+    handle(size)
+}
