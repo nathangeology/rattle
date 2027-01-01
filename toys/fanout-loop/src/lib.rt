@@ -1,0 +1,35 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn dispatch(pending: &[u32], replicas: u32, capacity: u32) -> u32
+    requires { specs.All pending.now λ p. p * replicas ≤ capacity }
+    ensures { result ≡ 1 }
+{
+    1
+}
+
+#[total]
+pub fn fanout_ok(pending: &[u32], replicas: u32, capacity: u32) -> bool
+    requires { (replicas ≤ 16) × (capacity ≤ 65535) × (specs.All pending.now λ p. p ≤ 65535) }
+    ensures { result ≡ true → specs.All pending.now λ p. p * replicas ≤ capacity }
+{
+    let mut i: usize = 0;
+    while i < pending.len() {
+        if pending[i] * replicas > capacity {
+            return false;
+        }
+        i = i + 1;
+    }
+    true
+}
+
+#[total]
+pub fn run(pending: &[u32], replicas: u32, capacity: u32) -> Option<u32>
+    requires { (replicas ≤ 16) × (capacity ≤ 65535) × (specs.All pending.now λ p. p ≤ 65535) }
+{
+    if fanout_ok(pending, replicas, capacity) {
+        Some(dispatch(pending, replicas, capacity))
+    } else {
+        None
+    }
+}

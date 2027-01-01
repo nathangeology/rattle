@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget, ◌-◌, ◌≤◌, ◌*◌
+from native.List use length
+
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.fanout_loop.crate.given use fanout_ok-given
+from Rattle.fanout_loop.specs use AllBelow
+
+abbrev pub fanout_ok {𝓁} : fanout_ok-given {𝓁, 0}
+fanout_ok = record {
+  loop-i = λ now. (now.i ≤ length now.pending.now) × (AllBelow now.pending.now now.i λ p. p * now.replicas ≤ now.capacity);
+  loop-i-measure = λ now. length now.pending - now.i;
+}
