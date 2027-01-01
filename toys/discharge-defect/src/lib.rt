@@ -1,0 +1,33 @@
+#![targets("x86_64-linux")]
+
+pub struct Failure {
+    code: u32,
+}
+
+pub enum Outcome {
+    Completed(u32),
+    Failed(Failure),
+}
+
+#[total]
+pub fn discharge(f: Failure) -> u32 {
+    let Failure { code } = f;
+    code
+}
+
+#[total]
+pub fn attempt(budget: u32) -> Outcome {
+    if budget >= 1 {
+        Outcome::Completed(budget)
+    } else {
+        Outcome::Failed(Failure { code: 0 })
+    }
+}
+
+#[total]
+pub fn consume(budget: u32) -> u32 {
+    match attempt(budget) {
+        Outcome::Completed(v) => v,
+        Outcome::Failed(_) => 0,
+    }
+}
