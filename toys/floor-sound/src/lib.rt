@@ -1,0 +1,22 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn remove(count: u32, drop_a: u32, drop_b: u32, floor: u32) -> u32
+    requires { (drop_a ≤ 65535) × (drop_b ≤ 65535) }
+    requires { drop_a + drop_b ≤ count - floor }
+    ensures { result ≡ count - drop_a - drop_b }
+{
+    count - drop_a - drop_b
+}
+
+#[total]
+pub fn scale_down(count: u32, drop_a: u32, drop_b: u32, floor: u32, allowance: u32) -> u32
+    requires { (drop_a ≤ 65535) × (drop_b ≤ 65535) }
+    requires { floor ≤ count }
+{
+    if drop_a + drop_b <= count - floor {
+        remove(count, drop_a, drop_b, floor)
+    } else {
+        count
+    }
+}

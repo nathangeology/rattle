@@ -1,0 +1,17 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn retry_all(pending: u32, replicas: u32) -> u32
+    requires { (pending ≤ 65535) × (replicas ≤ 65535) }
+    ensures { result ≡ pending + replicas }
+{
+    pending + replicas
+}
+
+#[total]
+pub fn recover(pending: u32, replicas: u32) -> u32
+    requires { (pending ≤ 65535) × (replicas ≤ 65535) }
+    ensures { result ≤ pending }
+{
+    pending
+}
