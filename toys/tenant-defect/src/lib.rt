@@ -1,0 +1,20 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn admit(used_a: u32, used_b: u32, capacity: u32) -> u32
+    requires { used_a + used_b ≤ capacity }
+    ensures { result ≡ used_a + used_b }
+{
+    used_a + used_b
+}
+
+#[total]
+pub fn serve(used_a: u32, used_b: u32, quota: u32, capacity: u32) -> u32
+    requires { (used_a ≤ 65535) × (used_b ≤ 65535) }
+{
+    if used_a <= quota && used_b <= quota {
+        admit(used_a, used_b, capacity)
+    } else {
+        0
+    }
+}
